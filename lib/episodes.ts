@@ -769,6 +769,77 @@ What We Discuss:
     status: 'Recorded',
     photo: '',
   },
+  {
+    slug: 'liz-sherman-cia-911-keith-the-cat',
+    videoNumber: 57,
+    show: 'Life Between Titles',
+    season: 2,
+    episode: 12,
+    guest: 'Liz Sherman',
+    youtubeTitle: 'She Was Inside CIA on 9/11. Her Husband Was in the Situation Room.',
+    description: `Liz Sherman was at her desk at CIA when the second plane hit. Her husband was inside the White House Situation Room. She couldn't get a line through.
+
+She spent 25 years in American intelligence — imagery analyst at CIA, program mission manager at ODNI, and a career at the National Geospatial-Intelligence Agency that included a 2009 deployment to Balad Air Base in Iraq and a final posting as National GEOINT Officer for Africa. This is the conversation about what that career cost her, and what she built when it ended.
+
+In this episode:
+• The morning of 9/11 from inside the building, and the busy signal that made her think her husband was dead
+• Why the work stopped feeling like it was happening "over there"
+• The lupus she worked through for years and told almost nobody about
+• The counterterrorism conference she walked out of because her son had tied her daughter to a tree
+• A cancer diagnosis during COVID, thirteen surgeries, and the rescue cat who never left her side
+• How a joke about a CAT scan became a 501(c)3 that sends care packages to cancer patients
+
+What We Discuss:
+0:00 The Situation Room
+5:33 After 9/11, it was all here
+7:26 What it cost
+11:08 Keith
+17:36 Never alone`,
+    mainTags: '#lifebetweentitles #careertransition #identity #lifetransition',
+    tags: '#cia #nationalsecurity #geoint #cancer',
+    resources: 'Keith the Cat Foundation → https://keiththecat.org | Teal AI Resume Tool → https://get.tealhq.com/zzNxQ7 | Online-Therapy → https://go.online-therapy.com/SHwO',
+    status: 'Recorded',
+    photo: '',
+    quote: 'No matter how hard things get, service is what will make us get through this.',
+    guestBio: `Liz Sherman spent 25 years in American intelligence. She came to the work from journalism — her reporting for The Battalion on the 24th Infantry Division's deployment to Somalia was what got her hired — and joined CIA in 1999 as an imagery intelligence analyst covering Africa and Latin America. She went on to serve as Program Mission Manager for Africa at the Office of the Director of National Intelligence, deployed to Balad Air Base in Iraq in 2009 to manage geospatial intelligence personnel, led NGA's support to CIA from 2018 to 2020, served as Chief of Staff to the agency's third-in-command, and finished her career as National GEOINT Officer for Africa. She holds a B.A. from Texas A&M, an M.A. from George Mason University, and an M.A. in National Security Policy Studies from the National War College, and her honors include the Outstanding DoD Civilian Service Award and NGA Woman of the Year. She is now Associate Professor of the Practice at the Bush School of Government & Public Service and in the Department of Geography at Texas A&M, where she built the university's geospatial intelligence certificate. She is the founder of the Keith the Cat Foundation, a 501(c)3 that sends free care packages to people going through cancer treatment.`,
+    keyInsights: [
+      'Before 9/11, Liz could tell herself the danger was somewhere else — "everything we worked on was over there, and I\'ll come back home and I\'ll be fine." After it, the work was happening here, and the job stopped being something she could leave at the office.',
+      'She could not reach her husband for hours on 9/11. The Situation Room line gave her a busy signal, her manager had told the floor the White House had been hit, and she believed he was dead until a friend of his finally picked up.',
+      'Flight 93 became the standard she held herself and her teams to: if those passengers may have saved her husband and hundreds of others, then the work owed them seriousness. "Everything had deeper meaning. I had to do this right."',
+      'Liz worked through lupus for most of her career and told almost nobody. Chronic fatigue reads to colleagues as someone who does not want to come out, which is its own quiet cost on top of the illness.',
+      'Fatigue and depression are hard to tell apart from the inside. "You get fatigued and you feel depressed, and so you think: am I depressed, or am I tired?"',
+      'The career\'s cost landed on the family, not just on her. She was briefing on Al-Qaeda at a counterterrorism conference in Tampa when her ten-year-old called to say her brother had tied her to a tree — the call that convinced them they needed help at home.',
+      'Keith the Cat began as a pun. Going through a CAT scan, cold and alone in the tube during COVID, she thought about how much she wanted her cat there. The shirt her husband made — "You\'ve been CAT scanned" — became a foundation because other people kept asking for one.',
+      'She stopped wanting to talk about herself. The foundation exists partly because she got tired of her own updates and wanted to make the thing about hope and practical help instead: what to bring to the hospital, what to say, what not to say.',
+    ],
+    faq: [
+      {
+        q: 'Who is Liz Sherman?',
+        a: 'Liz Sherman spent 25 years in American intelligence, joining CIA in 1999 as an imagery intelligence analyst after a career in journalism. She served at the Office of the Director of National Intelligence as Program Mission Manager for Africa, deployed to Balad Air Base in Iraq in 2009, led NGA\'s support to CIA from 2018 to 2020, was Chief of Staff to NGA\'s third-in-command, and finished as National GEOINT Officer for Africa. She is now Associate Professor of the Practice at the Bush School of Government & Public Service and in the Department of Geography at Texas A&M, and founder of the Keith the Cat Foundation.',
+      },
+      {
+        q: 'Where was Liz Sherman on 9/11?',
+        a: 'She was at work as a CIA analyst, covering East Africa. Her husband was working in the White House Situation Room that morning. When the planes hit, her manager told the floor — with information that turned out to be wrong — that the World Trade Center, the Pentagon and the White House had all been struck. Liz called the Situation Room and got a busy signal. With the Metro shut down she could not reach her children in daycare, had no ride and no family nearby. A group of colleagues gathered around her and prayed. She believed her husband was dead until one of his friends finally answered and told her he was fine.',
+      },
+      {
+        q: 'What is the Keith the Cat Foundation?',
+        a: 'Keith the Cat Foundation is a 501(c)3 based in College Station, Texas, that sends free care packages — t-shirts, socks, beanies, stuffed cats and letters — to people going through cancer treatment. Its line is "Because No One Should Face Cancer Alone." It started with Keith, the rescue cat who stayed by Liz through her own cancer treatment, and a shirt her husband John made bearing his picture and the words "You\'ve been CAT scanned." She gave the shirts to other patients, then to children who were being bullied or felt left out, and turned it into a nonprofit run with her daughter, her daughter-in-law and a family friend. You can find it at keiththecat.org.',
+      },
+      {
+        q: 'What does a 25-year career in intelligence actually cost?',
+        a: 'In Liz\'s telling: the years of travel and briefings that her children absorbed alongside her, a marriage that had to be deliberately protected through long stretches apart, depression and fatigue she did not always have language for, and a chronic illness she hid from nearly everyone she worked with. She is direct that it was not always easy and that she and her husband had genuinely hard stretches. She is equally direct that the work mattered and that she would hold the same standard again.',
+      },
+      {
+        q: 'How did Liz Sherman get from journalism into the CIA?',
+        a: 'She studied journalism at Texas A&M and wrote for The Battalion, the student paper, then worked at smaller papers while moving with her husband\'s military career. At those papers she did the reporting, the editing, the layout and the marketing. Her coverage of the 24th Infantry Division\'s deployment to Somalia was the clip file that got her hired — CIA was recruiting imagery analysts at the time. She did not apply on her own initiative: her husband pushed her to, and she nearly turned the offer down because she did not believe she was good enough.',
+      },
+      {
+        q: 'What is geospatial intelligence, or GEOINT?',
+        a: 'GEOINT is intelligence drawn from imagery and mapped data — satellite and aerial imagery combined with geographic information to understand what is happening in a place. It is used for military terrain analysis, tracking conflict and disaster response, and agricultural and economic assessment. Liz spent much of her career in it at the National Geospatial-Intelligence Agency, and now teaches it at Texas A&M, where she built the university\'s geospatial intelligence certificate.',
+      },
+    ],
+    transcriptFile: 'lbt-0212-liz-sherman.txt',
+  },
   // ── Work Unscripted S2 (cont.) ────────────────────────────────
   {
     slug: 'gladdys-uribe-immigration-attorney',
