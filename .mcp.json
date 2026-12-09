@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "substack": {
+      "command": "npx",
+      "args": ["-y", "@conorbronsdon/substack-mcp"],
+      "env": {
+        "SUBSTACK_PUBLICATION_URL": "${SUBSTACK_PUBLICATION_URL}",
+        "SUBSTACK_SESSION_TOKEN": "${SUBSTACK_SESSION_TOKEN}",
+        "SUBSTACK_USER_ID": "${SUBSTACK_USER_ID}"
+      }
+    }
+  }
+}
