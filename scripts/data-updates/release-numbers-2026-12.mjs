@@ -93,19 +93,19 @@ const NEW_COMING_SOON = [
   },
   {
     slug: 'jeff-trussler-naval-intelligence',
-    show: 'Work Unscripted',
+    show: 'Life Between Titles',
     guest: 'VADM Jeff Trussler, USN (Ret.)',
     title: 'He Ran Naval Intelligence for the Whole Navy. Then His Heart Stopped for 60 Seconds.',
   },
   {
     slug: 'kevin-stepp-marine-spacex-fellowship',
-    show: 'Work Unscripted',
+    show: 'Life Between Titles',
     guest: 'Kevin J. Stepp',
     title: 'A Marine Went to SpaceX on a Fellowship. Here\'s What Didn\'t Transfer.',
   },
   {
     slug: 'leslie-beavers-air-force-nbc-universal',
-    show: 'Work Unscripted',
+    show: 'Life Between Titles',
     guest: 'Leslie Beavers',
     title: 'From the Air Force to NBC Universal: What Leadership Actually Transfers',
   },
