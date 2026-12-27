@@ -22,14 +22,12 @@ const SHOW_ORDER: Show[] = ['Life Between Titles', 'Work Unscripted', 'Office Ho
 export default async function GuestsPage() {
   const all = await getEpisodes()
 
-  // published only, sort by show order → season → episode
+  // published only, sort by show order → episode
   const published = all
     .filter(ep => ep.status?.toLowerCase() === 'published' && ep.guest.toLowerCase() !== 'savan kong')
     .sort((a, b) => {
       const si = SHOW_ORDER.indexOf(a.show) - SHOW_ORDER.indexOf(b.show)
       if (si !== 0) return si
-      const sd = (a.season ?? 99) - (b.season ?? 99)
-      if (sd !== 0) return sd
       return (a.episode ?? 999) - (b.episode ?? 999)
     })
 

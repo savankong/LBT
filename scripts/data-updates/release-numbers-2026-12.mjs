@@ -1,12 +1,12 @@
 // One-time episode update, run by scripts/deploy-seed.mjs. It records itself in
 // site_settings, so later edits made in the admin are never overwritten.
 //
-// Numbers come from Section 5 of the wiki's Canonical Episode Registry: one
-// running count per season, in release order, across all three shows.
+// Episodes have one continuous number in release order, across all three shows.
+// The site no longer shows seasons, so the season column is left as it was.
 const KEY = 'data_update:release-numbers-2026-12'
 
 // Release order. The position in the list is the episode number.
-const SEASON_1 = [
+const RELEASED = [
   'savan-kong-i-am-not-my-job',
   'howie-cohen-relationships-career-cx',
   'wes-averkamp-military-transition-peace',
@@ -40,9 +40,6 @@ const SEASON_1 = [
   'andy-alvarado-booking-com-content-creator',
   'david-mazzeo-emcee-odea',
   'savan-kong-one-year-leaving-dod',
-]
-
-const SEASON_2 = [
   'nate-sexton-pro-disc-golfer',
   'jordan-swanson-pediatric-craniofacial-surgeon',
   'jerry-glavy-marine-general-cyber-command',
@@ -61,12 +58,11 @@ const SEASON_2 = [
   'liz-sherman-25-years-in-intelligence',
 ]
 
-// On YouTube only, so it has no release number. It keeps its place (video 36)
-// between Jordan Swanson and Jerry Glavy.
-const YOUTUBE_ONLY = 'savan-kong-grace-helping-others'
+// On YouTube but not in the podcast feed, so it has no episode number. It came
+// out just before the episode named in `before`.
+const YOUTUBE_ONLY = { slug: 'savan-kong-grace-helping-others', before: 'jerry-glavy-marine-general-cyber-command' }
 
-// Not released yet. Season 3 starts with the year-end 2026 solo episode, and
-// each of these gets its number when it comes out.
+// Not released yet. Each gets the next number when it comes out.
 const UNRELEASED = [
   'brett-luartes-pentagon-early-retirement-mexico',
   'rory-martin-ai-hustle-50-sobriety',
@@ -128,10 +124,10 @@ export async function applyReleaseNumbers(sql) {
     }
 
     const missing = []
-    const release = async (slug, season, episode, videoNumber) => {
+    const release = async (slug, episode, videoNumber) => {
       const rows = await tx`
         UPDATE episodes SET
-          season = ${season}, episode_number = ${episode}, video_number = ${videoNumber},
+          episode_number = ${episode}, video_number = ${videoNumber},
           status = 'Published', updated_at = NOW()
         WHERE slug = ${slug}
         RETURNING slug
@@ -139,13 +135,15 @@ export async function applyReleaseNumbers(sql) {
       if (rows.length === 0) missing.push(slug)
     }
 
-    for (const [i, slug] of SEASON_1.entries()) await release(slug, 1, i + 1, i + 1)
-    // video_number counts every release; YOUTUBE_ONLY takes 36.
-    for (const [i, slug] of SEASON_2.entries()) await release(slug, 2, i + 1, i < 2 ? 34 + i : 35 + i)
-    await release(YOUTUBE_ONLY, 2, null, 36)
+    // video_number sets the order on the site, so it also counts YOUTUBE_ONLY.
+    let videoNumber = 0
+    for (const [i, slug] of RELEASED.entries()) {
+      if (slug === YOUTUBE_ONLY.before) await release(YOUTUBE_ONLY.slug, null, ++videoNumber)
+      await release(slug, i + 1, ++videoNumber)
+    }
 
     const waiting = await tx`
-      UPDATE episodes SET season = 3, episode_number = NULL, video_number = NULL, updated_at = NOW()
+      UPDATE episodes SET episode_number = NULL, video_number = NULL, updated_at = NOW()
       WHERE slug IN ${tx(UNRELEASED)} AND lower(status) <> 'published'
       RETURNING slug
     `
@@ -178,8 +176,8 @@ export async function applyReleaseNumbers(sql) {
 
     for (const ep of NEW_COMING_SOON) {
       await tx`
-        INSERT INTO episodes (slug, show_name, season, guest, youtube_title, status)
-        VALUES (${ep.slug}, ${ep.show}, 3, ${ep.guest}, ${ep.title}, 'Recorded')
+        INSERT INTO episodes (slug, show_name, guest, youtube_title, status)
+        VALUES (${ep.slug}, ${ep.show}, ${ep.guest}, ${ep.title}, 'Recorded')
         ON CONFLICT (slug) DO NOTHING
       `
     }

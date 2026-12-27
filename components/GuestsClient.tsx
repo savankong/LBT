@@ -23,10 +23,10 @@ const TAXONOMY_TAGS = [
   'Women in Leadership',
 ]
 
-function episodeLabel(show: Show, season: number | undefined, episode: number | undefined) {
-  if (!season && !episode) return show
+function episodeLabel(show: Show, episode: number | undefined) {
+  if (!episode) return show
   const abbr = show === 'Life Between Titles' ? 'LBT' : show === 'Work Unscripted' ? 'WU' : 'OH'
-  return `${abbr} S${season ?? '?'}E${episode ?? '?'}`
+  return `${abbr} · EP ${episode}`
 }
 
 export default function GuestsClient({ guests }: { guests: Episode[][] }) {
@@ -121,7 +121,7 @@ export default function GuestsClient({ guests }: { guests: Episode[][] }) {
                   <div className="guest-card-body" style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 10 }}>
                     {/* Show tag */}
                     <div className="guest-show-tag" style={{ color }}>
-                      {eps.map(e => episodeLabel(e.show, e.season, e.episode)).join(' · ')}
+                      {eps.map(e => episodeLabel(e.show, e.episode)).join(' · ')}
                     </div>
 
                     {/* Name */}
