@@ -1,6 +1,12 @@
 import { sql } from './db'
 import { EPISODES, type Episode, type Show, type Status } from './episodes'
 
+// Lists saved from the admin come back from the database as text, others as lists.
+function asList<T>(v: unknown): T[] | undefined {
+  if (typeof v === 'string') { try { v = JSON.parse(v) } catch { return undefined } }
+  return Array.isArray(v) ? v as T[] : undefined
+}
+
 function rowToEpisode(r: Record<string, unknown>): Episode {
   return {
     slug: r.slug as string,
@@ -22,8 +28,8 @@ function rowToEpisode(r: Record<string, unknown>): Episode {
     amazonUrl: r.amazon_url as string | undefined,
     substack: r.substack as string | undefined,
     guestBio: r.guest_bio as string | undefined,
-    keyInsights: (r.key_insights as string[] | null) ?? undefined,
-    faq: (r.faq as { q: string; a: string }[] | null) ?? undefined,
+    keyInsights: asList<string>(r.key_insights),
+    faq: asList<{ q: string; a: string }>(r.faq),
     transcriptFile: r.transcript_file as string | undefined,
     quote: r.quote as string | undefined,
     additionalPhotos: (() => {
