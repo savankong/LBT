@@ -84,7 +84,9 @@ export async function getEpisode(slug: string): Promise<Episode | null> {
 
 export async function getAdjacentEpisodesDB(slug: string): Promise<{ prev: Episode | null; next: Episode | null }> {
   const episodes = await getEpisodes()
-  const sorted = [...episodes].sort((a, b) => (a.videoNumber ?? 999) - (b.videoNumber ?? 999))
+  const sorted = episodes
+    .filter(e => e.slug === slug || e.status.toLowerCase() === 'published')
+    .sort((a, b) => (a.videoNumber ?? 999) - (b.videoNumber ?? 999))
   const idx = sorted.findIndex(e => e.slug === slug)
   return {
     prev: idx > 0 ? sorted[idx - 1] : null,

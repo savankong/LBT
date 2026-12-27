@@ -5,6 +5,7 @@ import postgres from 'postgres'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
+import { applyReleaseNumbers } from './data-updates/release-numbers-2026-12.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -65,6 +66,7 @@ async function main() {
   const [{ count }] = await sql`SELECT count(*)::int FROM episodes`
   if (count > 0) {
     console.log(`episodes already has ${count} rows — skipping seed`)
+    await applyReleaseNumbers(sql)
     await sql.end()
     return
   }
@@ -93,6 +95,7 @@ async function main() {
 
   const [{ count: after }] = await sql`SELECT count(*)::int FROM episodes`
   console.log(`✓ Seeded ${after} episodes`)
+  await applyReleaseNumbers(sql)
   await sql.end()
 }
 

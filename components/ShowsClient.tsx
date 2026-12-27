@@ -48,10 +48,10 @@ export default function ShowsClient({ episodes }: { episodes: Episode[] }) {
   const sorted = [...episodes].sort((a, b) => {
     const aSeason = a.season ?? 99
     const bSeason = b.season ?? 99
-    const aEp = a.episode ?? 999
-    const bEp = b.episode ?? 999
     if (aSeason !== bSeason) return sort === 'newest' ? bSeason - aSeason : aSeason - bSeason
-    return sort === 'newest' ? bEp - aEp : aEp - bEp
+    // Release order. Not every release has an episode number, so videoNumber decides first.
+    const order = (a.videoNumber ?? 999) - (b.videoNumber ?? 999) || (a.episode ?? 999) - (b.episode ?? 999)
+    return sort === 'newest' ? -order : order
   })
 
   const allSeasons = Array.from(new Set(episodes.map(e => e.season ?? 1))).sort((a, b) => a - b)
