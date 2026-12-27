@@ -68,8 +68,7 @@ export default async function HomePage() {
                   <div className="featured-ep-meta">
                     <span className="featured-ep-badge">{featured.homepageFeatured ? 'Spotlight' : 'Latest Episode'}</span>
                     <span className="featured-ep-show">
-                      {featured.show} · S{String(featured.season ?? 1).padStart(2, '0')}
-                      {featured.episode ? ` E${String(featured.episode).padStart(2, '0')}` : ''}
+                      {featured.show}{featured.episode ? ` · EP ${featured.episode}` : ''}
                     </span>
                   </div>
                   <div className="featured-ep-title">{featured.youtubeTitle}</div>

@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // Issue 3: clean description truncated at a sentence boundary within 155 chars
   const description = ep.description
     ? episodeDescription(ep.description)
-    : `${ep.guest} on ${ep.show}. Season ${ep.season}${ep.episode ? `, Episode ${ep.episode}` : ''}.`
+    : `${ep.guest} on ${ep.show}${ep.episode ? `, Episode ${ep.episode}` : ''}.`
 
   // Issue 4: per-episode keywords (guest name, show, topics from tags)
   const tagKeywords = [ep.mainTags, ep.tags]
@@ -165,7 +165,6 @@ export default async function EpisodePage({ params }: { params: Promise<{ slug: 
       sameAs: SHOW_SPOTIFY[ep.show],
     },
     episodeNumber: ep.episode,
-    seasonNumber: ep.season,
     author: {
       '@type': 'Person',
       '@id': 'https://www.lifebetweentitles.com/#person-savan-kong',
@@ -293,7 +292,7 @@ export default async function EpisodePage({ params }: { params: Promise<{ slug: 
             <Link href={`/shows/${prev.slug}`} className="ep-nav-link" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>← Prev</Link>
           ) : <span />}
           <span style={{ color: 'var(--faint)', textAlign: 'center' }}>
-            {ep.show}{ep.season && ep.episode ? ` · S${String(ep.season).padStart(2,'0')} E${String(ep.episode).padStart(2,'0')}` : ''}
+            {ep.show}{ep.episode ? ` · EP ${ep.episode}` : ''}
           </span>
           {next ? (
             <Link href={`/shows/${next.slug}`} className="ep-nav-link" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>Next →</Link>
@@ -581,7 +580,7 @@ export default async function EpisodePage({ params }: { params: Promise<{ slug: 
                       </div>
                       <div style={{ padding: '16px 18px' }}>
                         <p style={{ fontSize: '.64rem', fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: rc, marginBottom: 7 }}>
-                          {r.season && r.episode ? `EP · ${String(r.episode).padStart(3,'0')}` : r.show}
+                          {r.episode ? `EP · ${String(r.episode).padStart(3,'0')}` : r.show}
                         </p>
                         <p style={{ fontSize: '.86rem', fontWeight: 700, color: 'var(--ink)', lineHeight: 1.35, margin: 0 }}>{r.youtubeTitle.toUpperCase()}</p>
                       </div>

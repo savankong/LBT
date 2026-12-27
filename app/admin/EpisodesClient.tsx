@@ -167,7 +167,6 @@ function EpisodeDrawer({ ep, onSave, onDelete, onClose, isNew, saving }: {
                     {STATUSES.map(s => <option key={s}>{s}</option>)}
                   </select>
                 </Field>
-                <Field label="Season"><input style={inputStyle} type="number" value={form.season} onChange={e => set('season', Number(e.target.value))} /></Field>
                 <Field label="Episode #"><input style={inputStyle} type="number" value={form.episode ?? ''} onChange={e => set('episode', e.target.value ? Number(e.target.value) : undefined)} /></Field>
                 <Field label="Video #" hint="Higher = newer"><input style={inputStyle} type="number" value={form.videoNumber ?? ''} onChange={e => set('videoNumber', e.target.value ? Number(e.target.value) : undefined)} /></Field>
               </div>
@@ -433,7 +432,7 @@ export default function EpisodesClient() {
             </span>
             <span style={{ fontSize: '.7rem', fontWeight: 700, color: STATUS_COLOR[ep.status], alignSelf: 'center' }}>{ep.status}</span>
             <span style={{ fontSize: '.75rem', color: 'var(--faint)', alignSelf: 'center', fontWeight: 600 }}>
-              {ep.season ? `S${ep.season}` : ''}{ep.episode ? `·E${ep.episode}` : ''}
+              {ep.episode ? `EP ${ep.episode}` : ''}
             </span>
             <span style={{ fontSize: '.76rem', color: 'var(--terra)', fontWeight: 700, alignSelf: 'center', textAlign: 'right', opacity: .6 }}>Edit →</span>
           </div>
