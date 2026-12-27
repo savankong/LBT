@@ -26,17 +26,28 @@ export function Field({ label, children, hint }: { label: string; children: Reac
   )
 }
 
-export function LoginScreen({ onLogin }: { onLogin: () => void }) {
+/** `verify` asks the server about the password instead of this page. */
+export function LoginScreen({ onLogin, verify }: { onLogin: () => void; verify?: (pw: string, remember: boolean) => Promise<string | null> }) {
   const [pw, setPw] = useState('')
-  const [err, setErr] = useState(false)
+  const [err, setErr] = useState('')
+  const [checking, setChecking] = useState(false)
   const [remember, setRemember] = useState(true)
-  const check = () => {
+  const check = async () => {
+    if (verify) {
+      if (checking) return
+      setChecking(true)
+      const problem = await verify(pw, remember)
+      setChecking(false)
+      if (problem) setErr(problem)
+      else onLogin()
+      return
+    }
     if (pw === ADMIN_PASSWORD) {
       if (remember) localStorage.setItem(SAVED_PW_KEY, pw)
       else localStorage.removeItem(SAVED_PW_KEY)
       onLogin()
     } else {
-      setErr(true)
+      setErr('Wrong password')
     }
   }
   return (
@@ -44,16 +55,16 @@ export function LoginScreen({ onLogin }: { onLogin: () => void }) {
       <div className="glass" style={{ borderRadius: 20, padding: '48px 40px', width: '100%', maxWidth: 360, textAlign: 'center' }}>
         <h2 style={{ marginBottom: 8, fontSize: '1.4rem' }}>Admin</h2>
         <p style={{ color: 'var(--faint)', fontSize: '.85rem', marginBottom: 32 }}>Life Between Titles</p>
-        <input type="password" value={pw} onChange={e => { setPw(e.target.value); setErr(false) }}
+        <input type="password" value={pw} onChange={e => { setPw(e.target.value); setErr('') }}
           onKeyDown={e => e.key === 'Enter' && check()}
           placeholder="Password" autoFocus
           style={{ ...inputStyle, marginBottom: 12, textAlign: 'center', letterSpacing: '.15em' }} />
-        {err && <p style={{ color: '#ef4444', fontSize: '.8rem', marginBottom: 8 }}>Wrong password</p>}
+        {err && <p style={{ color: '#ef4444', fontSize: '.8rem', marginBottom: 8 }}>{err}</p>}
         <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginBottom: 20, cursor: 'pointer', fontSize: '.82rem', color: 'var(--muted)' }}>
           <input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)} style={{ accentColor: 'var(--terra)' }} />
           Remember me
         </label>
-        <button onClick={check} className="btn btn-gold" style={{ width: '100%' }}>Enter</button>
+        <button onClick={check} disabled={checking} className="btn btn-gold" style={{ width: '100%', justifyContent: 'center' }}>{checking ? 'Checking…' : 'Enter'}</button>
       </div>
     </div>
   )
@@ -63,6 +74,7 @@ const TABS = [
   { label: 'Episodes', href: '/admin' },
   { label: 'Spotlight', href: '/admin/spotlight' },
   { label: 'CCAT', href: '/admin/ccat' },
+  { label: 'Analytics', href: '/admin/analytics' },
 ]
 
 export function AdminShell({ children, toast }: { children: React.ReactNode; toast?: { msg: string; type: 'ok' | 'err' } | null }) {
@@ -71,12 +83,12 @@ export function AdminShell({ children, toast }: { children: React.ReactNode; toa
     <div style={{ minHeight: '100vh', background: 'var(--bg2)', paddingTop: 'calc(var(--nav-h) + 24px)', paddingBottom: 80 }}>
       {/* Tab nav */}
       <div style={{ borderBottom: '1px solid var(--border)', marginBottom: 32, background: 'var(--bg)' }}>
-        <div className="container" style={{ display: 'flex', gap: 0 }}>
+        <div className="container" style={{ display: 'flex', gap: 0, overflowX: 'auto' }}>
           {TABS.map(t => {
             const active = t.href === '/admin' ? path === '/admin' : path.startsWith(t.href)
             return (
               <Link key={t.href} href={t.href} style={{
-                display: 'inline-block', padding: '14px 24px',
+                display: 'inline-block', padding: '14px clamp(12px, 3vw, 24px)', flexShrink: 0,
                 fontSize: '.85rem', fontWeight: 700, textDecoration: 'none',
                 color: active ? 'var(--terra)' : 'var(--muted)',
                 borderBottom: active ? '2.5px solid var(--terra)' : '2.5px solid transparent',

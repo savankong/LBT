@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { track } from './Tracker'
 
 const SHOWS = ['Life Between Titles (Flagship)', 'Office Hours', 'Work, Unscripted', 'Not Sure (Open to Any)']
 
@@ -23,6 +24,7 @@ export default function GuestSubmissionForm() {
       })
       if (!res.ok) throw new Error('Submission failed')
       setSubmitted(true)
+      track('inquiry', 'Guest Submission')
     } catch {
       setError('Something went wrong submitting the form. Please try again in a moment.')
     } finally {

@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { track } from './Tracker'
 
 export default function BookEarlyAccessForm() {
   const [submitted, setSubmitted] = useState(false)
@@ -19,6 +20,7 @@ export default function BookEarlyAccessForm() {
       })
       if (!res.ok) throw new Error('Submission failed')
       setSubmitted(true)
+      track('inquiry', 'Book Early Access')
     } catch {
       setError('Something went wrong. Please try again in a moment.')
     } finally {

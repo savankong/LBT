@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { track } from './Tracker'
 
 const TIERS = ['Presenting Sponsor', 'Mid-Roll Sponsor', 'Newsletter Sponsor', 'Not Sure — Let\'s Talk']
 
@@ -24,6 +25,7 @@ export default function SponsorForm() {
       })
       if (!res.ok) throw new Error('Submission failed')
       setSubmitted(true)
+      track('inquiry', 'Sponsor Inquiry')
     } catch {
       setError('Something went wrong submitting the form. Please try again in a moment.')
     } finally {

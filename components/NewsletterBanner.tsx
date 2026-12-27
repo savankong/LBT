@@ -1,5 +1,6 @@
 'use client'
 import { useState, useRef } from 'react'
+import { track } from './Tracker'
 
 export default function NewsletterBanner() {
   const [email, setEmail] = useState('')
@@ -17,6 +18,7 @@ export default function NewsletterBanner() {
       '_blank',
       'noopener,noreferrer'
     )
+    track('subscribe', 'Newsletter form', 'Newsletter banner')
     setStatus('success')
     setMsg('Check the new tab to confirm your subscription!')
   }

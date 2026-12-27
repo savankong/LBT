@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { track } from './Tracker'
 
 export default function BuildShowForm() {
   const [submitted, setSubmitted] = useState(false)
@@ -22,6 +23,7 @@ export default function BuildShowForm() {
       })
       if (!res.ok) throw new Error('Submission failed')
       setSubmitted(true)
+      track('inquiry', 'Build Your Own Show')
     } catch {
       setError('Something went wrong submitting the form. Please try again in a moment.')
     } finally {
